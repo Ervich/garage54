@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202326">
+<title>GARAGE 54 — многопрофильный автосервис: диагностика, ремонт, ТО</title>
+<meta name="description" content="GARAGE 54 — современный многопрофильный автосервис: диагностика, ремонт двигателя и подвески, автоэлектрика, тормоза, плановое ТО. Демонстрационный сайт.">
+<meta property="og:type" content="website"><meta property="og:title" content="GARAGE 54 — многопрофильный автосервис"><meta property="og:description" content="Демонстрационный сайт современного автосервиса: диагностика, ремонт, обслуживание.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23202326'/%3E%3Cpath d='M12 8h46L52 56H6z' fill='%23D93636'/%3E%3Ctext x='31' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23fff'%3E54%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#202326;--g2:#2a2e32;--w:#F5F5F3;--r:#D93636;--rd:#b92b2b;--ink:#202326;--mut:#595d61;--line:#dcdcd6;--lg:#44494d;--mg:#b4b7ba;--hh:76px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(105deg,rgba(245,245,243,.7) 0,rgba(255,255,255,.4) 40%,rgba(245,245,243,.7) 100%),#ecedeb url(assets/textures/brushed-aluminum.jpg);font:400 17px/1.65 "Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.c{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;text-align:center;background:var(--r);color:#fff;border:1.5px solid var(--r);font:600 .92rem/1.2 "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--rd);border-color:var(--rd)}
+.btn.o{background:transparent;border-color:currentColor;color:inherit}.btn.o:hover{background:#fff;border-color:#fff;color:var(--g)}
+.btn.s{min-height:44px;padding:8px 20px;font-size:.8rem}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--r)}
+.num{font-size:.78rem;font-weight:600;letter-spacing:.14em;color:var(--r)}
+.dk,.hero{background-color:var(--g);background-image:linear-gradient(rgba(32,35,38,.18),rgba(32,35,38,.18)),linear-gradient(112deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 28%,rgba(255,255,255,.05) 52%,rgba(0,0,0,.28) 100%),url(assets/textures/diamond-plate.png);background-size:auto,auto,64px;color:var(--w)}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(rgba(32,35,38,.3),rgba(32,35,38,.3)),url(assets/textures/diamond-plate.png) 0 0/64px #202326;color:var(--w);border-bottom:1px solid #353a3e}
+.hd .c{height:var(--hh);display:flex;align-items:center;gap:28px}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.95rem;margin-right:auto}
+.nv ul{display:flex;gap:30px}.nv a{display:block;padding:8px 0;font-size:.82rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;color:#d9dbdc;transition:.2s}
+.nv a:hover{color:#fff;border-color:var(--r)}
+.hp{font-weight:700;text-decoration:none;white-space:nowrap}.hp:hover{color:var(--r)}
+.bg{display:none;width:46px;height:46px;background:none;border:1px solid #565b60;color:#fff;cursor:pointer;padding:0}
+.bg i{display:block;width:20px;height:2px;background:currentColor;margin:5px auto;transition:.25s}
+.bg[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}.bg[aria-expanded=true] i:nth-child(2){opacity:0}.bg[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nv .m{display:none}
+@media(max-width:1060px){.bg{display:block}.hd .hp,.hd .btn{display:none}
+.nv{position:fixed;inset:var(--hh) 0 0;background:var(--g);padding:16px 20px 32px;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s;overflow:auto}
+.nv.o{transform:none;visibility:visible}.nv ul{flex-direction:column;gap:0}.nv a{font-size:1.4rem;padding:18px 0;border-bottom:1px solid #353a3e;letter-spacing:.02em}
+.nv .m{display:flex;flex-direction:column;gap:14px;margin-top:28px}.nv .m .hp{font-size:1.4rem}.nv .m .btn{border-bottom:1.5px solid var(--r)}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,880px);padding-top:var(--hh)}
+.ht{background:rgba(32,35,38,.82);display:flex;flex-direction:column;justify-content:center;padding:64px 56px 48px max(20px,calc((100vw - 1240px)/2))}
+.eb{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ff6b6b;margin-bottom:26px}.eb::before{content:"";width:36px;height:2px;background:var(--r)}
+.hero h1{font-size:clamp(2.2rem,3.5vw,3.4rem);max-width:none}.hero h1 em{font-style:normal;color:var(--r)}
+.lead{font-size:1.15rem;color:#cfd1d3;max-width:30em;margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hf{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--lg);font-size:.88rem;color:var(--mg);line-height:1.45}.hf b{display:block;color:#fff;font-size:.95rem;margin-bottom:4px}
+.hi{position:relative;min-height:420px}.hi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hi::before{content:"";position:absolute;left:0;bottom:0;width:8px;height:38%;background:var(--r);z-index:2}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hi{order:-1;min-height:0;aspect-ratio:4/3}.ht{padding:36px 20px 48px}.hero h1{max-width:none;font-size:clamp(1.7rem,8vw,3.2rem)}.hf{grid-template-columns:1fr;gap:16px;margin-top:40px}}
+/* sections */
+.sec{padding:72px 0}@media(min-width:900px){.sec{padding:64px 0}}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:48px}@media(min-width:900px){.sh{grid-template-columns:1.2fr 1fr;align-items:end;gap:64px;margin-bottom:64px}}
+.sh .num{display:block;margin-bottom:16px}.sh h2{font-size:clamp(2rem,4.2vw,3.5rem);max-width:17ch}.sh p{color:var(--mut);max-width:34em}.dk .sh p{color:var(--mg)}
+/* services */
+.ch{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:28px;scrollbar-width:thin}.ch a{flex:none;padding:10px 18px;border:1px solid #cfd0cc;background:rgba(255,255,255,.55);text-decoration:none;font-size:.88rem;font-weight:600;transition:.2s}.ch a:hover{background:var(--g);border-color:var(--g);color:#fff}
+.sg{box-shadow:0 30px 70px -40px rgba(32,35,38,.45);display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.sv{background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(assets/textures/brushed-aluminum.jpg);display:flex;flex-direction:column;scroll-margin-top:calc(var(--hh) + 12px)}
+.sv-img{height:220px;overflow:hidden;background:var(--g2)}.sv-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.sv:hover .sv-img img{transform:scale(1.04)}
+.sv-b{padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;flex:1}.sv h3{font-size:1.35rem}.sv p{color:var(--mut);font-size:.95rem;line-height:1.55}
+.sv-f{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font-weight:700;font-size:1.15rem;white-space:nowrap}.price small{font-weight:400;color:var(--mut);font-size:.8rem}
+@media(min-width:700px){.sg{grid-template-columns:repeat(2,1fr)}.sv-img{height:250px}}
+@media(min-width:1060px){.sg{grid-template-columns:repeat(4,1fr)}.s2{grid-column:span 2}}
+/* prices */
+.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:48px 80px}@media(min-width:900px){.pg{grid-template-columns:1fr 1fr}}
+.pc h3{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#ff6b6b;padding-bottom:14px;border-bottom:2px solid var(--r);margin-bottom:4px}
+.pr{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--lg)}.pr i{flex:1;border-bottom:1px dotted #5d6368;min-width:12px;transform:translateY(-4px)}.pr b{white-space:nowrap;font-weight:700}
+.pn{margin-top:56px;padding-top:28px;border-top:1px solid var(--lg);display:grid;gap:20px;color:var(--mg);font-size:.92rem}@media(min-width:900px){.pn{grid-template-columns:1fr auto;align-items:center}}.pn p{max-width:46em}
+/* team */
+.ab{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}@media(min-width:900px){.ab{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}}
+
+
+
+/* gallery */
+.gl{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;grid-auto-flow:dense;gap:10px}
+.g{position:relative;padding:0;border:0;background:var(--g2);overflow:hidden;cursor:zoom-in;display:block}.g img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.g:hover img{transform:scale(1.05)}
+.g span{text-align:left;position:absolute;left:0;bottom:0;background:var(--g);color:#fff;padding:7px 14px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.g.p1,.g.p6{grid-column:span 2}.g.p2,.g.p5{grid-row:span 2}
+@media(min-width:900px){.gl{grid-template-columns:repeat(6,1fr);grid-auto-rows:230px;gap:14px}
+.g.p1{grid-column:1/5;grid-row:1}.g.p2{grid-column:5/7;grid-row:1/3}.g.p3{grid-column:1/3;grid-row:2}.g.p4{grid-column:3/5;grid-row:2}
+.g.p5{grid-column:1/3;grid-row:3/5}.g.p6{grid-column:3/7;grid-row:3}.g.p7{grid-column:3/5;grid-row:4}.g.p8{grid-column:5/7;grid-row:4}}
+dialog{border:0;padding:0;background:transparent;color:#fff;width:min(1000px,94vw);max-width:none;max-height:92vh;overflow:visible}dialog::backdrop{background:rgba(14,15,16,.92)}
+dialog img{width:100%;max-height:80vh;object-fit:contain}dialog p{margin-top:12px;font-weight:600}
+.x{position:absolute;right:0;top:-52px;width:44px;height:44px;background:none;border:1px solid #777;color:#fff;font-size:1.4rem;cursor:pointer}
+/* workshop */
+@media(min-width:800px){}
+
+/* contacts */
+.cg{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}@media(min-width:900px){.cg{grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}}
+.cg h2{font-size:clamp(2rem,4.2vw,3.5rem);margin-bottom:28px;max-width:11ch}
+.cd{background:#1c1f22;border:1px solid #4a5055;padding:32px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.35)}.cd h3{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#ff6b6b;margin-bottom:10px}.cd .ad{font-size:1.35rem;font-weight:600;line-height:1.35;margin-bottom:28px}
+.cd .btn{width:100%}
+/* footer */
+.ft{position:relative;overflow:hidden;background:#15171a url(assets/textures/diamond-plate.png) 0 0/64px;background-blend-mode:multiply;color:var(--mg);padding:56px 0 28px;font-size:.92rem}.fg{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}@media(min-width:760px){.fg{grid-template-columns:1.3fr 1fr 1.3fr}}
+.ft h3{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:14px}.ft li{margin-bottom:8px}.ft a{text-decoration:none}.ft a:hover{color:#fff}.ft .nm{font-size:1.15rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.cp{margin-top:40px;padding-top:20px;border-top:1px solid #34393d;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== фирменный стиль GARAGE 54 ===== */
+.wm{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+.wm b{display:inline-block;padding:6px 12px 6px 14px;background:var(--r);color:#fff;letter-spacing:.06em;font-size:1.1rem;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.mono,.sh .num,.plate,.tg{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:500}
+.sh .num{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--r)}
+.rl{height:18px;background:repeating-linear-gradient(90deg,#8d9297 0 1px,transparent 1px 12px) 0 100%/100% 8px no-repeat,repeating-linear-gradient(90deg,#8d9297 0 1px,transparent 1px 60px) 0 100%/100% 18px no-repeat,#e9eae8;border-bottom:1px solid #c6c8c5}
+.plate{position:absolute;right:20px;bottom:20px;z-index:3;padding:12px 22px;background:url(assets/textures/brushed-aluminum.jpg);color:#202326;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8a8f94 70%)}.plate::before{left:7px}.plate::after{right:7px}
+.plate b{color:var(--r)}
+.hi .crop{position:absolute;width:34px;height:34px;z-index:3;border:0 solid #fff;opacity:.85}.crop.a{top:24px;left:28px;border-top-width:2px;border-left-width:2px}.crop.b{top:24px;right:24px;border-top-width:2px;border-right-width:2px}
+.hero h1 em{position:relative}.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.07em;background:var(--r);transform-origin:left;animation:ul 1s .9s both cubic-bezier(.2,.8,.2,1)}
+.ft .wm{font-size:1.2rem;margin-bottom:14px}.ft::after{content:"54";position:absolute;right:-1%;bottom:-.28em;font-size:clamp(10rem,26vw,22rem);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);pointer-events:none}
+.ft .c{position:relative;z-index:1}
+.pc h3,.cd h3,
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sv::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--r) 0 36px,transparent 36px);order:2}
+.sv-img{position:relative}.sv-img::after{content:"G54";position:absolute;left:0;bottom:0;padding:4px 10px;background:var(--g);color:#fff;font:500 .68rem "IBM Plex Mono",monospace;letter-spacing:.16em}
+.hd::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--p,0%);background:var(--r)}
+.hd .wm{font-size:.95rem}
+/* анимации */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes ul{from{transform:scaleX(0)}to{transform:none}}@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+.ht>*{animation:up .8s both cubic-bezier(.2,.8,.2,1)}.ht>:nth-child(2){animation-delay:.08s}.ht>:nth-child(3){animation-delay:.16s}.ht>:nth-child(4){animation-delay:.24s}.ht>:nth-child(5){animation-delay:.32s}
+.hi img{animation:zoom 1.6s both cubic-bezier(.2,.8,.2,1)}.hi{overflow:hidden}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
+.btn{position:relative;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.ht>*,.hi img,.hero h1 em::after{animation:none!important}.js .rv{opacity:1;transform:none}}
+/* читаемость на рифлёном металле */
+.pc{background:#1c1f22;border:1px solid #3a3f44;padding:22px 26px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pc h3{color:#ff8080;font-size:.82rem}
+.dk .sh .num{color:#ff8080;text-shadow:0 0 10px #15171a,0 0 4px #15171a}.dk .sh h2,.dk .sh p{text-shadow:0 2px 14px rgba(15,16,18,.85)}.dk .sh p{color:#d5d7d9}
+.pn{background:#1c1f22;border:1px solid #3f444a;padding:24px 26px}
+
+.eb{text-shadow:0 0 8px #15171a}
+
+/* ===== v4: чистые поверхности и красная система ===== */
+#prices,#works{background-image:linear-gradient(112deg,rgba(255,255,255,.05) 0,rgba(255,255,255,0) 35%,rgba(0,0,0,.22) 100%);background-size:auto}
+#shop{background:#f4f4f2}
+.hd{background:#202326 linear-gradient(rgba(32,35,38,.35),rgba(32,35,38,.35))}
+.hd{background-image:linear-gradient(rgba(32,35,38,.4),rgba(32,35,38,.4)),url(assets/textures/diamond-plate.png);background-size:auto,64px}
+.pc h3,.dk .sh .num{text-shadow:none}
+/* логотип */
+.wm::before{content:"";width:3px;height:1.5em;background:var(--r);margin-right:4px}
+/* навигация */
+.nv a{position:relative}
+.nv a.on{color:#fff;border-color:var(--r)}.nv a.on::after{content:"";position:absolute;left:50%;bottom:-7px;width:6px;height:6px;margin-left:-3px;background:var(--r);transform:rotate(45deg)}
+@media(max-width:1060px){.nv a.on{border-bottom-color:#353a3e;color:#fff}.nv a.on::after{left:-20px;bottom:auto;top:50%;margin-top:-3px;margin-left:0;height:6px}.nv a.on::before{content:"";position:absolute;left:-20px;top:0;bottom:0;width:3px;background:var(--r)}}
+.bg[aria-expanded=true]{border-color:var(--r)}
+/* кнопки */
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(0deg,rgba(0,0,0,.14),rgba(0,0,0,0) 40%)}
+
+
+.btn.o{background-image:none;border-color:rgba(255,255,255,.5)}.btn.o:hover{background:var(--r);border-color:var(--r);color:#fff}
+
+/* метки секций */
+.sh .num{color:var(--r)}.dk .sh .num{color:#ff8080}
+.sh h2::after{content:"";display:block;width:56px;height:3px;margin-top:22px;background:var(--r)}
+.cg .num{display:block;margin-bottom:16px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#ff8080}
+/* карточки услуг */
+.sv::before{width:100%;background:linear-gradient(90deg,var(--r) 0 36px,#d5d6d2 36px);transition:background-size .4s}
+.sv:hover{box-shadow:inset 0 3px 0 var(--r)}
+.sv-img::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border-top:30px solid var(--r);border-right:30px solid transparent;z-index:2}
+.price small{color:var(--r);font-weight:600;letter-spacing:.04em}
+.sv:hover h3{color:#000}
+.sv-f .link{padding-bottom:2px;border-bottom:1px solid transparent}.sv:hover .link{border-color:var(--r)}
+/* чипы */
+.ch a{position:relative;transition:.2s}.ch a:hover{background:#fff;color:var(--ink);border-color:var(--r);box-shadow:inset 0 -2px 0 var(--r)}
+/* прайс */
+.pr{transition:background .2s}.pr:hover{background:rgba(217,54,54,.07)}.pr:hover i{border-color:var(--r)}
+.pr b s{text-decoration:none;color:#ff8080;font-weight:500;font-size:.82em;margin-right:2px}
+.pn{border-left:3px solid var(--r)}
+/* галерея, контакты, интерактив */
+.g::before{content:"";position:absolute;right:0;top:0;width:0;height:0;border-top:26px solid transparent;z-index:2;transition:.3s}.g:hover::before{border-top-color:var(--r);border-left:26px solid transparent}
+.g span{transition:background .25s}.g:hover span{background:var(--r)}
+.cd{border-left:3px solid var(--r)}
+
+
+
+.hi .crop.a{border-color:var(--r)}
+
+.ft h3::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--r);transform:rotate(45deg)}
+.ft a:hover,.hp:hover{color:#ff6b6b}
+
+
+/* ===== кнопки: единое скругление ===== */
+:root{--rb:10px}
+.btn{border-radius:var(--rb)}
+.btn.s{border-radius:var(--rb)}
+.bg,.x{border-radius:var(--rb)}
+.ch a{border-radius:var(--rb)}
+.nv .m .btn{border-radius:var(--rb)}
+
+/* ===== объёмные кнопки и сдержанная интерактивность ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--sh-r:0 8px 16px -8px rgba(217,54,54,.6),0 3px 6px rgba(0,0,0,.28)}
+html{-webkit-tap-highlight-color:rgba(217,54,54,.18)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.2),var(--sh-r);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .25s,border-color .25s,color .25s,filter .25s;will-change:transform}
+.btn.o{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 8px rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0) scale(.97)!important;transition-duration:.08s}
+.btn:not(.o):active{box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 2px 4px -2px rgba(217,54,54,.5)!important;filter:brightness(.97)}
+.btn.o:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.3)!important}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--r),0 0 0 7px rgba(255,255,255,.55)}
+.sv,.g{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.sv:active{transform:scale(.99)}.g:active{transform:scale(.985)}.ch a:active,.nv a:active{opacity:.7}
+.nv a::after{content:"";position:absolute;left:50%;bottom:-7px;width:6px;height:6px;margin-left:-3px;background:var(--r);transform:rotate(45deg) scale(0);transition:transform .25s var(--ease)}.nv a.on::after{transform:rotate(45deg) scale(1)}
+.nv a{transition:color .2s,border-color .2s}
+.g:focus-visible,.sv:focus-within{outline:2px solid var(--r);outline-offset:2px}
+/* hover — только там, где есть мышь; на телефонах остаётся реакция на нажатие */
+@media(hover:hover) and (pointer:fine){
+ .btn:not(.o):hover{transform:translateY(-3px) scale(1.05);background-color:#e03b3b;border-color:#e03b3b;filter:saturate(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.18),0 14px 24px -10px rgba(217,54,54,.75),0 8px 14px rgba(0,0,0,.3)}
+ .btn.o:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+ .sv:hover{transform:translateY(-4px);z-index:2;box-shadow:inset 0 3px 0 var(--r),0 18px 30px -14px rgba(32,35,38,.45)}
+ .g:hover{transform:translateY(-3px);z-index:2;box-shadow:0 14px 26px -12px rgba(0,0,0,.7)}
+ .ch a:hover{transform:translateY(-1px)}
+}
+@media(hover:hover) and (pointer:fine) and (min-width:1061px){.nv a:hover::after{transform:rotate(45deg) scale(1)}}
+@media(hover:none){.btn:not(.o):hover{background-color:var(--r)}}
+@media(prefers-reduced-motion:reduce){.btn,.sv,.g,.ch a,.nv a,.nv a::after{transition:none!important;transform:none!important;will-change:auto}.btn:active,.sv:active,.g:active{transform:none!important}.btn:not(.o):hover{filter:none}}
+
+/* ===== прайс: композиция справа ===== */
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+.pv{display:grid;gap:18px}
+.pv-f{position:relative;margin:0;overflow:hidden;aspect-ratio:3/4;border:1px solid #3a3f44;background:#15171a}
+.pv-f img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.04) brightness(.95);transition:transform .9s var(--ease)}
+.pv-f::before,.pv-f::after{content:"";position:absolute;z-index:2;width:30px;height:30px;pointer-events:none}
+.pv-f::before{top:14px;left:14px;border-top:2px solid var(--r);border-left:2px solid var(--r)}.pv-f::after{top:14px;right:14px;border-top:2px solid #fff;border-right:2px solid #fff;opacity:.8}
+.pv-f .plate{right:16px;bottom:16px;left:16px;text-align:center}
+.tcs{display:grid;border:1px solid #3a3f44;background:#1c1f22}
+.tc{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:20px 20px 20px;transition:background .3s}
+.tc+.tc{border-top:0}.tc+.tc::after{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:linear-gradient(90deg,transparent,#8d9297 18%,#d6d9db 50%,#8d9297 82%,transparent);opacity:.5}
+.tc::before{content:"";position:absolute;left:0;top:20px;width:3px;height:26px;background:var(--r)}
+.tc .ic,.ac .ic,.ci .ic{display:grid;place-items:center;width:44px;height:44px;border:1px solid #4a5055;border-radius:10px;background:#15171a;color:#ff8080}
+.tc b{display:block;font-size:1rem;color:#fff;margin:2px 0 4px}.tc p{color:#b8bcbf;font-size:.9rem;line-height:1.5}
+@media(min-width:700px) and (max-width:1199px){.pv{grid-template-columns:1fr 1fr;align-items:stretch}.pv-f{aspect-ratio:auto;min-height:320px}}
+@media(min-width:1200px){.pl{grid-template-columns:minmax(0,1fr) 340px;gap:40px}.pl .pg{grid-template-columns:1fr 1fr;gap:24px}.pl .pc{padding:20px 20px 6px}.pl .pr{font-size:.95rem;gap:8px}.pv{position:sticky;top:calc(var(--hh) + 24px)}}
+/* ===== как мы работаем ===== */
+.hs{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.hs li{position:relative;padding:0 0 34px 80px;min-height:56px}.hs li:last-child{padding-bottom:0}
+.hs .ic{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;width:56px;height:56px;border:1px solid #b9bcb8;border-radius:14px;background:linear-gradient(#fff,#eeefed);color:var(--r);box-shadow:0 8px 18px -10px rgba(32,35,38,.5)}
+.hs .ic svg{width:26px;height:26px}
+.hs h3{font-size:1.2rem;margin:2px 0 6px}.hs p{color:var(--mut);font-size:.96rem;max-width:26em}
+.hs::before,.hs::after{content:"";position:absolute;left:27px;top:30px;bottom:30px;width:2px}
+.hs::before{background:#cfd1cd}.hs::after{background:var(--r);transform:scaleY(0);transform-origin:top;transition:transform 1.6s var(--ease) .2s}.hs.seen::after{transform:none}
+@media(min-width:900px){.hs{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.hs li{padding:88px 0 0}
+ .hs::before,.hs::after{left:28px;right:calc(25% - 28px);top:27px;bottom:auto;width:auto;height:2px}.hs::after{transform:scaleX(0);transform-origin:left}.hs.seen::after{transform:none}}
+/* ===== преимущества ===== */
+.av{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:700px){.av{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.av{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ac{position:relative;display:flex;flex-direction:column;gap:14px;min-height:270px;padding:30px 26px 32px;color:var(--w);border:1px solid #3a3f44;background:linear-gradient(rgba(28,31,34,.9),rgba(28,31,34,.9)),url(assets/textures/diamond-plate.png) 0 0/64px #1c1f22;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.ac::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--r);transition:width .45s var(--ease)}
+.ac .ic{width:52px;height:52px}.ac h3{font-size:1.18rem;line-height:1.2;text-transform:none;margin-top:6px}.ac p{color:#b8bcbf;font-size:.95rem}
+/* ===== направления ===== */
+.dr{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}@media(min-width:800px){.dr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dc{position:relative;border:1px solid #3a3f44;background:#1c1f22;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.dc-i{aspect-ratio:4/3;overflow:hidden;background:#15171a}.dc-i img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.04);transition:transform .8s var(--ease)}
+.dc-b{position:relative;padding:26px 24px 30px}.dc-b::before{content:"";position:absolute;left:24px;top:-2px;width:44px;height:3px;background:var(--r)}
+.tg{display:block;font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#ff8080;margin-bottom:10px}
+.dc h3{font-size:1.3rem;text-transform:none;margin-bottom:8px}.dc p{color:#b8bcbf;font-size:.95rem}
+/* ===== галерея ===== */
+.gl img{filter:saturate(.9) contrast(1.04) brightness(.97)}
+.g::after{content:"";position:absolute;inset:0;background:rgba(15,17,19,0);transition:background .35s}
+.g span,.g::before{z-index:3}
+@media(hover:hover) and (pointer:fine){.g:hover::after{background:rgba(15,17,19,.4)}.g:hover img{filter:saturate(1) contrast(1.05) brightness(1)}}
+.ln{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;background:rgba(32,35,38,.8);border:1px solid #777;color:#fff;border-radius:var(--rb);cursor:pointer}.lp{left:8px}.lx{right:8px}.ln:hover{background:var(--r);border-color:var(--r)}
+dialog img{border-radius:2px}
+/* ===== мастерская ===== */
+.wb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:10px;grid-auto-flow:dense}
+.wi{position:relative;margin:0;overflow:hidden;background:#15171a}.wi img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.wi figcaption{position:absolute;left:0;bottom:0;max-width:92%;padding:10px 16px;background:var(--g);color:#fff;border-left:3px solid var(--r)}
+.wi figcaption b{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}.wi figcaption small{display:none;color:#b8bcbf;font-size:.8rem;margin-top:2px}
+.wb .w1,.wb .w5{grid-column:span 2}.wb .w2{grid-row:span 2}.wi figcaption b{font-size:.72rem;letter-spacing:.03em}
+@media(hover:hover) and (pointer:fine){.wi:hover img{transform:scale(1.04)}}
+@media(min-width:900px){.wb{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:240px;gap:14px}.wi figcaption small{display:block}
+ .wi figcaption b{font-size:.82rem;letter-spacing:.06em}.wb .w1{grid-column:1/5;grid-row:1/3}.wb .w2{grid-column:5/7;grid-row:1/3}.wb .w3{grid-column:1/3;grid-row:3}.wb .w4{grid-column:3/5;grid-row:3}.wb .w5{grid-column:5/7;grid-row:3}}
+/* ===== контакты ===== */
+.cl .num{display:block;margin-bottom:16px;font:500 .78rem "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#ff8080}
+.cl{background:rgba(28,31,34,.92);padding:36px 32px;border:1px solid #3f444a}.cl p{color:#c8cbce;margin-bottom:26px;max-width:30em}
+.cd{padding:8px 28px 24px}.ci{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid #3a3f44}.ci h3{margin:0 0 2px}.ci p{color:#aeb2b5;font-size:1.02rem;margin:0}
+.dm2{margin-top:18px;font-size:.82rem;color:#8e9397}
+/* ===== подвал ===== */
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--r) 0 120px,#3a3f44 120px)}
+.fb p{color:#9da1a4;max-width:22em}
+@media(min-width:900px){.fg{grid-template-columns:1.5fr 1fr 1.2fr 1.2fr}}
+/* ===== форма записи (демо) ===== */
+#bk{width:min(520px,94vw);padding:34px 32px 32px;border:1px solid #4a5055;border-top:3px solid var(--r);border-radius:4px;color:var(--w);overflow:visible;background:linear-gradient(rgba(28,31,34,.95),rgba(28,31,34,.95)),url(assets/textures/diamond-plate.png) 0 0/64px #1c1f22}
+#bk h2{font-size:1.5rem;margin-bottom:6px;text-transform:none}.bk-n{color:#aeb2b5;font-size:.9rem;margin-bottom:22px}
+#bk label{display:block;margin-bottom:16px;font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#c9cdd0}
+#bk input,#bk select{display:block;width:100%;margin-top:8px;padding:0 14px;min-height:50px;background:#15171a;color:#fff;border:1px solid #4a5055;border-radius:var(--rb);font:400 1rem "Archivo",sans-serif;letter-spacing:0;text-transform:none}
+#bk input::placeholder{color:#7d8286}#bk input:focus,#bk select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(217,54,54,.3)}
+#bk form .btn{width:100%;margin-top:8px}
+#bk .x{top:12px;right:12px}
+#bk-ok{text-align:center;padding:12px 0 4px}#bk-ok[hidden],#bkf[hidden]{display:none}
+#bk-ok .ic{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 18px;border:1px solid var(--r);border-radius:50%;color:#ff8080}
+#bk-ok .ic svg{width:30px;height:30px}#bk-ok p{color:#c8cbce;margin:10px 0 24px}
+/* hover — только для мыши */
+@media(hover:hover) and (pointer:fine){
+ .ac:hover,.dc:hover{transform:translateY(-4px);box-shadow:0 20px 34px -16px rgba(0,0,0,.6)}.ac:hover::before{width:100%}.dc:hover .dc-i img,.pv-f:hover img{transform:scale(1.05)}.tc:hover{background:rgba(217,54,54,.06)}}
+.ac:active,.dc:active{transform:scale(.99)}
+.hs li .ic{transition:transform .3s var(--ease)}@media(hover:hover) and (pointer:fine){.hs li:hover .ic{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.ac,.dc,.hs .ic{transition:none!important;transform:none!important}.hs::after{transition:none;transform:none}}
+
+</style>
+</head>
+<body>
+<header class="hd"><div class="c">
+<a class="lg" href="#top" aria-label="GARAGE 54 — на главную"><span class="wm">GARAGE<b>54</b></span></a>
+<nav class="nv" id="nv" aria-label="Основная навигация"><ul>
+<li><a href="#top">Главная</a></li><li><a href="#services">Услуги</a></li><li><a href="#prices">Цены</a></li><li><a href="#works">Наши работы</a></li><li><a href="#about">О нас</a></li><li><a href="#contacts">Контакты</a></li></ul>
+<div class="m"><a class="btn" href="#contacts" data-book>Записаться</a></div></nav>
+<a class="btn s hdr-cta" href="#contacts" data-book>Записаться</a>
+<button class="bg" id="bg" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nv"><i></i><i></i><i></i></button>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="Главный экран">
+<div class="ht"><div class="eb">Многопрофильный автосервис</div>
+<h1>Профессиональный ремонт и <em>обслуживание</em> автомобилей</h1>
+<p class="lead">Современный автосервис с профессиональным оборудованием: диагностика, двигатель, подвеска, электрика и ТО. Объясняем, что с машиной, и согласуем стоимость до начала работ.</p>
+<div class="cta"><a class="btn" href="#contacts" data-book>Записаться на обслуживание</a><a class="btn o" href="#services">Наши услуги</a></div>
+<div class="hf"><div><b>Диагностика</b>перед любым ремонтом</div><div><b>Смета</b>согласуем до начала работ</div><div><b>Гарантия</b>условия — по договору</div></div></div>
+<div class="hi"><img fetchpriority="high" decoding="async" src="assets/images/hero-workshop.jpg" alt="Красные подъёмники и мастера в современном автосервисе" width="1465" height="1073" style="object-position:68% 50%"><i class="crop a"></i><i class="crop b"></i><div class="plate">Garage <b>54</b> · Service Center</div></div>
+</section>
+<div class="rl" aria-hidden="true"></div>
+
+<section class="sec" id="services"><div class="c">
+<div class="sh"><div><span class="num">Услуги</span><h2>Что мы делаем</h2></div><p>Выберите услугу — откроется демонстрационная форма записи. Цены в каталоге демонстрационные.</p></div>
+<nav class="ch" aria-label="Быстрый переход к услуге"><a href="#s-diag">Диагностика</a><a href="#s-engine">Ремонт двигателя</a><a href="#s-chassis">Ходовая часть</a><a href="#s-elec">Автоэлектрика</a><a href="#s-oil">Масло и жидкости</a><a href="#s-brakes">Колодки и диски</a><a href="#s-to">Техобслуживание</a><a href="#s-susp">Ремонт подвески</a></nav>
+<div class="sg"><article class="sv s2" id="s-diag"><div class="sv-img"><img src="assets/images/service-diagnostics.jpg" alt="Диагностика" width="675" height="900" style="object-position:50% 40%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Диагностика</h3><p>Компьютерная и ручная проверка: ошибки, датчики, подвеска, тормоза.</p><div class="sv-f"><span class="price"><small>от</small> 1 500 ₽</span><a class="link" href="#contacts" data-book="Диагностика">Записаться</a></div></div></article><article class="sv s1" id="s-engine"><div class="sv-img"><img src="assets/images/service-engine.jpg" alt="Ремонт двигателя" width="720" height="960" style="object-position:50% 55%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Ремонт двигателя</h3><p>Устранение течей, замена ГРМ, капитальный ремонт.</p><div class="sv-f"><span class="price"><small>от</small> 4 000 ₽</span><a class="link" href="#contacts" data-book="Ремонт двигателя">Записаться</a></div></div></article><article class="sv s1" id="s-chassis"><div class="sv-img"><img src="assets/images/service-chassis.jpg" alt="Ходовая часть" width="735" height="413" style="object-position:45% 60%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Ходовая часть</h3><p>Рычаги, ШРУСы, ступицы, рулевые тяги, развал-схождение.</p><div class="sv-f"><span class="price"><small>от</small> 1 200 ₽</span><a class="link" href="#contacts" data-book="Ходовая часть">Записаться</a></div></div></article><article class="sv s1" id="s-elec"><div class="sv-img"><img src="assets/images/service-electrics.jpg" alt="Автоэлектрика" width="735" height="490" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Автоэлектрика</h3><p>Поиск неисправностей проводки, генератор, стартер, свет.</p><div class="sv-f"><span class="price"><small>от</small> 1 500 ₽</span><a class="link" href="#contacts" data-book="Автоэлектрика">Записаться</a></div></div></article><article class="sv s1" id="s-oil"><div class="sv-img"><img src="assets/images/service-oil.jpg" alt="Масло и жидкости" width="736" height="736" style="object-position:40% 50%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Масло и жидкости</h3><p>Замена масла, фильтров, антифриза, тормозной жидкости.</p><div class="sv-f"><span class="price"><small>от</small> 900 ₽</span><a class="link" href="#contacts" data-book="Масло и жидкости">Записаться</a></div></div></article><article class="sv s2" id="s-brakes"><div class="sv-img"><img src="assets/images/service-brakes.jpg" alt="Колодки и диски" width="736" height="1104" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Колодки и диски</h3><p>Замена колодок и дисков, прокачка, проверка суппортов.</p><div class="sv-f"><span class="price"><small>от</small> 1 400 ₽</span><a class="link" href="#contacts" data-book="Колодки и диски">Записаться</a></div></div></article><article class="sv s2" id="s-to"><div class="sv-img"><img src="assets/images/service-maintenance.jpg" alt="Техобслуживание" width="736" height="981" style="object-position:50% 55%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Техобслуживание</h3><p>Плановое ТО по регламенту производителя с чек-листом.</p><div class="sv-f"><span class="price"><small>от</small> 2 500 ₽</span><a class="link" href="#contacts" data-book="Техобслуживание">Записаться</a></div></div></article><article class="sv s2" id="s-susp"><div class="sv-img"><img src="assets/images/service-suspension.jpg" alt="Ремонт подвески" width="735" height="551" style="object-position:50% 55%" loading="lazy" decoding="async"></div><div class="sv-b"><h3>Ремонт подвески</h3><p>Амортизаторы, пружины, сайлентблоки, стойки стабилизатора.</p><div class="sv-f"><span class="price"><small>от</small> 1 800 ₽</span><a class="link" href="#contacts" data-book="Ремонт подвески">Записаться</a></div></div></article></div></div></section>
+
+<section class="sec dk" id="prices"><div class="c">
+<div class="sh"><div><span class="num">Цены</span><h2>Прайс-лист</h2></div><p>Ориентировочная стоимость основных работ. Точную сумму назовём после осмотра автомобиля.</p></div>
+<div class="pl"><div class="pg"><div class="pc"><h3>Диагностика</h3><div class="pr"><span>Компьютерная диагностика</span><i></i><b><s>от</s> 1 500 ₽</b></div><div class="pr"><span>Диагностика подвески</span><i></i><b><s>от</s> 900 ₽</b></div><div class="pr"><span>Диагностика тормозов</span><i></i><b><s>от</s> 700 ₽</b></div><div class="pr"><span>Проверка перед покупкой</span><i></i><b><s>от</s> 3 500 ₽</b></div></div><div class="pc"><h3>Двигатель</h3><div class="pr"><span>Замена ремня ГРМ</span><i></i><b><s>от</s> 6 000 ₽</b></div><div class="pr"><span>Замена прокладки ГБЦ</span><i></i><b><s>от</s> 12 000 ₽</b></div><div class="pr"><span>Замена свечей зажигания</span><i></i><b><s>от</s> 1 200 ₽</b></div><div class="pr"><span>Устранение течи масла</span><i></i><b><s>от</s> 3 000 ₽</b></div></div><div class="pc"><h3>Ходовая часть</h3><div class="pr"><span>Замена рычага</span><i></i><b><s>от</s> 1 800 ₽</b></div><div class="pr"><span>Замена ступичного подшипника</span><i></i><b><s>от</s> 2 200 ₽</b></div><div class="pr"><span>Замена ШРУСа</span><i></i><b><s>от</s> 2 000 ₽</b></div><div class="pr"><span>Развал-схождение</span><i></i><b><s>от</s> 2 500 ₽</b></div></div><div class="pc"><h3>Тормозная система</h3><div class="pr"><span>Замена колодок (ось)</span><i></i><b><s>от</s> 1 400 ₽</b></div><div class="pr"><span>Замена дисков (ось)</span><i></i><b><s>от</s> 2 200 ₽</b></div><div class="pr"><span>Замена тормозной жидкости</span><i></i><b><s>от</s> 1 500 ₽</b></div><div class="pr"><span>Прокачка тормозов</span><i></i><b><s>от</s> 1 000 ₽</b></div></div><div class="pc"><h3>Автоэлектрика</h3><div class="pr"><span>Поиск неисправности</span><i></i><b><s>от</s> 1 500 ₽</b></div><div class="pr"><span>Замена генератора</span><i></i><b><s>от</s> 2 500 ₽</b></div><div class="pr"><span>Замена стартера</span><i></i><b><s>от</s> 2 500 ₽</b></div><div class="pr"><span>Установка доп. оборудования</span><i></i><b><s>от</s> 2 000 ₽</b></div></div><div class="pc"><h3>Техническое обслуживание</h3><div class="pr"><span>Замена масла и фильтра</span><i></i><b><s>от</s> 900 ₽</b></div><div class="pr"><span>ТО по регламенту</span><i></i><b><s>от</s> 2 500 ₽</b></div><div class="pr"><span>Замена салонного фильтра</span><i></i><b><s>от</s> 500 ₽</b></div><div class="pr"><span>Сезонная проверка</span><i></i><b><s>от</s> 1 800 ₽</b></div></div></div>
+<aside class="pv" aria-label="О подходе к стоимости">
+<figure class="pv-f"><img src="assets/images/work-suspension.jpg" alt="Автомобиль на обслуживании в тёмной мастерской" width="736" height="981" style="object-position:50% 50%" loading="lazy" decoding="async"><div class="plate">Garage <b>54</b> · Рабочая зона</div></figure>
+<div class="tcs">
+<div class="tc"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg></span><div><b>Смета до начала работ</b><p>Согласовываем перечень работ и стоимость заранее.</p></div></div>
+<div class="tc"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><b>Сначала диагностика</b><p>Находим причину неисправности до замены деталей.</p></div></div>
+<div class="tc"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><div><b>Понятные объяснения</b><p>Рассказываем простыми словами, что и почему нужно сделать.</p></div></div>
+</div></aside></div>
+<div class="pn"><p>Демонстрационные значения — не являются расценками действующего автосервиса. Итоговая стоимость зависит от марки автомобиля и объёма работ.</p><a class="btn" href="#contacts" data-book>Рассчитать мою работу</a></div></div></section>
+
+<section class="sec" id="process"><div class="c">
+<div class="sh"><div><span class="num">Как мы работаем</span><h2>От записи до выдачи автомобиля</h2></div><p>Четыре понятных шага: вы всегда знаете, что происходит с автомобилем и сколько это стоит.</p></div>
+<ol class="hs">
+<li><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Запись на обслуживание</h3><p>Оставьте заявку — подберём удобное время визита.</p></li>
+<li><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.300-4.300"/></svg></span><h3>Диагностика автомобиля</h3><p>Находим причину неисправности и определяем объём работ.</p></li>
+<li><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Согласование работ и стоимости</h3><p>Объясняем, что нужно сделать, и называем стоимость.</p></li>
+<li><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l1.600-4.800A2 2 0 0 1 7.500 8.800h9a2 2 0 0 1 1.900 1.400L20 15"/><rect x="3" y="15" width="18" height="4" rx="1.500"/><path d="M7 19v2M17 19v2"/></svg></span><h3>Выполнение работ и выдача</h3><p>Приступаем после согласования, проверяем результат и возвращаем автомобиль.</p></li>
+</ol></div></section>
+
+<section class="sec dk" id="works"><div class="c">
+<div class="sh"><div><span class="num">Наши работы</span><h2>Выполненные работы</h2></div><p>Демонстрационные фотографии. Нажмите на фото, чтобы открыть его крупно.</p></div>
+<div class="gl" id="gl"><button class="g p1" type="button" data-src="assets/images/work-engine.jpg" data-cap="Кузовной ремонт: до и после" aria-label="Открыть фото: Кузовной ремонт: до и после"><img src="assets/images/work-engine.jpg" alt="Кузовной ремонт: до и после" width="800" height="350" style="object-position:50% 50%" loading="lazy" decoding="async"><span>Кузовной ремонт: до и после</span></button><button class="g p2" type="button" data-src="assets/images/work-suspension.jpg" data-cap="Подготовка автомобиля" aria-label="Открыть фото: Подготовка автомобиля"><img src="assets/images/work-suspension.jpg" alt="Подготовка автомобиля" width="736" height="981" style="object-position:50% 50%" loading="lazy" decoding="async"><span>Подготовка автомобиля</span></button><button class="g p3" type="button" data-src="assets/images/work-diagnostics.jpg" data-cap="Здание автосервиса" aria-label="Открыть фото: Здание автосервиса"><img src="assets/images/work-diagnostics.jpg" alt="Здание автосервиса" width="678" height="452" style="object-position:50% 50%" loading="lazy" decoding="async"><span>Здание автосервиса</span></button><button class="g p4" type="button" data-src="assets/images/work-brakes.jpg" data-cap="Рабочая команда" aria-label="Открыть фото: Рабочая команда"><img src="assets/images/work-brakes.jpg" alt="Рабочая команда" width="547" height="365" style="object-position:50% 30%" loading="lazy" decoding="async"><span>Рабочая команда</span></button><button class="g p5" type="button" data-src="assets/images/service-brakes.jpg" data-cap="Тормозная система" aria-label="Открыть фото: Тормозная система"><img src="assets/images/service-brakes.jpg" alt="Тормозная система" width="736" height="1104" style="object-position:50% 45%" loading="lazy" decoding="async"><span>Тормозная система</span></button><button class="g p6" type="button" data-src="assets/images/service-suspension.jpg" data-cap="Подъёмники" aria-label="Открыть фото: Подъёмники"><img src="assets/images/service-suspension.jpg" alt="Подъёмники" width="735" height="551" style="object-position:50% 55%" loading="lazy" decoding="async"><span>Подъёмники</span></button><button class="g p7" type="button" data-src="assets/images/service-oil.jpg" data-cap="Замена масла" aria-label="Открыть фото: Замена масла"><img src="assets/images/service-oil.jpg" alt="Замена масла" width="736" height="736" style="object-position:40% 50%" loading="lazy" decoding="async"><span>Замена масла</span></button><button class="g p8" type="button" data-src="assets/images/service-diagnostics.jpg" data-cap="Диагностика" aria-label="Открыть фото: Диагностика"><img src="assets/images/service-diagnostics.jpg" alt="Диагностика" width="675" height="900" style="object-position:50% 40%" loading="lazy" decoding="async"><span>Диагностика</span></button></div></div></section>
+
+<section class="sec" id="advantages"><div class="c">
+<div class="sh"><div><span class="num">Преимущества</span><h2>Почему выбирают GARAGE 54</h2></div><p>Принципы работы, которые делают обслуживание понятным и предсказуемым.</p></div>
+<div class="av">
+<article class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg></span><h3>Понятная стоимость работ</h3><p>Прайс-лист и смета до начала ремонта — без неожиданных пунктов.</p></article>
+<article class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Современное диагностическое оборудование</h3><p>Компьютерная диагностика помогает точно определить причину неисправности.</p></article>
+<article class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg></span><h3>Согласование до начала ремонта</h3><p>Не приступаем к работам, пока вы не согласуете перечень и стоимость.</p></article>
+<article class="ac"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Контроль качества обслуживания</h3><p>Проверяем результат работ перед выдачей автомобиля.</p></article>
+</div></div></section>
+
+<section class="sec dk" id="about"><div class="c">
+<div class="sh"><div><span class="num">О нас</span><h2>Направления работ</h2></div><p>Три основные специализации автосервиса — от диагностики до электрики.</p></div>
+<div class="dr"><article class="dc"><div class="dc-i"><img src="assets/images/service-engine.jpg" alt="Диагностика и двигатель" width="720" height="960" style="object-position:50% 45%" loading="lazy" decoding="async"></div><div class="dc-b"><span class="tg">Направление</span><h3>Диагностика и двигатель</h3><p>Компьютерная диагностика, поиск причин неисправностей, ремонт и обслуживание двигателя.</p></div></article><article class="dc"><div class="dc-i"><img src="assets/images/service-chassis.jpg" alt="Ходовая часть и подвеска" width="735" height="413" style="object-position:45% 60%" loading="lazy" decoding="async"></div><div class="dc-b"><span class="tg">Направление</span><h3>Ходовая часть и подвеска</h3><p>Рычаги, амортизаторы, ступицы, рулевое управление и развал-схождение.</p></div></article><article class="dc"><div class="dc-i"><img src="assets/images/service-electrics.jpg" alt="Автоэлектрика" width="735" height="490" style="object-position:50% 50%" loading="lazy" decoding="async"></div><div class="dc-b"><span class="tg">Направление</span><h3>Автоэлектрика</h3><p>Проводка, генератор, стартер, освещение и электронные системы автомобиля.</p></div></article></div></div></section>
+
+<section class="sec" id="shop"><div class="c">
+<div class="sh"><div><span class="num">Автосервис</span><h2>Мастерская изнутри</h2></div><p>Рабочие посты, подъёмники, диагностическое оборудование и зона ожидания. Фотографии демонстрационные.</p></div>
+<div class="wb"><figure class="wi w1"><img src="assets/images/work-inspection.jpg" alt="Подъёмники" width="750" height="550" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption><b>Подъёмники</b><small>Профессиональные подъёмники для работы с легковыми автомобилями</small></figcaption></figure><figure class="wi w2"><img src="assets/images/shop-lifts.jpg" alt="Рабочие посты" width="736" height="981" style="object-position:50% 45%" loading="lazy" decoding="async"><figcaption><b>Рабочие посты</b><small>Просторные посты с хорошим освещением</small></figcaption></figure><figure class="wi w3"><img src="assets/images/service-diagnostics.jpg" alt="Диагностика" width="675" height="900" style="object-position:50% 40%" loading="lazy" decoding="async"><figcaption><b>Диагностика</b><small>Диагностическое оборудование: проверка электроники и систем двигателя</small></figcaption></figure><figure class="wi w4"><img src="assets/images/shop-tools.jpg" alt="Инструмент" width="736" height="1308" style="object-position:50% 25%" loading="lazy" decoding="async"><figcaption><b>Инструмент</b><small>Инструмент всегда под рукой</small></figcaption></figure><figure class="wi w5"><img src="assets/images/shop-reception.jpg" alt="Зона ожидания" width="736" height="1104" style="object-position:50% 62%" loading="lazy" decoding="async"><figcaption><b>Зона ожидания</b><small>Комфортное место, пока автомобиль в работе</small></figcaption></figure></div></div></section>
+
+<section class="sec dk" id="contacts"><div class="c cg">
+<div class="cl"><span class="num">Контакты</span><h2>Запишитесь на обслуживание</h2>
+<p>Нажмите «Записаться», чтобы открыть демонстрационную форму: она показывает, как будет выглядеть запись на сайте.</p>
+<div class="cta"><a class="btn" href="#contacts" data-book>Записаться</a></div></div>
+<div class="cd"><div class="ci"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h3>Телефон</h3><p>Будет указан после запуска</p></div></div>
+<div class="ci"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><div><h3>Адрес</h3><p>Будет указан после запуска</p></div></div>
+<div class="ci"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>График работы</h3><p>Будет указан после запуска</p></div></div>
+<p class="dm2">Демонстрационный блок: реальные контакты заказчика появятся здесь.</p></div>
+</div></section>
+</main>
+<footer class="ft"><div class="c"><div class="fg">
+<div class="fb"><span class="wm">GARAGE<b>54</b></span><p>Современный многопрофильный автосервис: диагностика, ремонт и комплексное обслуживание автомобилей.</p></div>
+<div><h3>Навигация</h3><ul><li><a href="#services">Услуги</a></li><li><a href="#prices">Цены</a></li><li><a href="#works">Наши работы</a></li><li><a href="#about">О нас</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+<div><h3>Услуги</h3><ul><li><a href="#s-diag">Диагностика</a></li><li><a href="#s-engine">Ремонт двигателя</a></li><li><a href="#s-chassis">Ходовая часть</a></li><li><a href="#s-elec">Автоэлектрика</a></li><li><a href="#s-oil">Масло и жидкости</a></li><li><a href="#s-brakes">Колодки и диски</a></li><li><a href="#s-to">Техобслуживание</a></li><li><a href="#s-susp">Ремонт подвески</a></li></ul></div>
+<div><h3>Контакты</h3><ul><li>Телефон — будет указан</li><li>Адрес — будет указан</li><li>График — будет указан</li></ul></div>
+</div><div class="cp">© <span id="yr">2026</span> GARAGE 54. Демонстрационный сайт, не является реальной компанией.</div></div></footer>
+
+<dialog id="lb" aria-label="Просмотр фото"><button class="x" type="button" aria-label="Закрыть">×</button><button class="ln lp" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="ln lx" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=" alt=""><p></p></dialog>
+
+<dialog id="bk" aria-labelledby="bk-t"><button class="x" type="button" aria-label="Закрыть форму" data-close>×</button>
+<form id="bkf"><h2 id="bk-t">Запись на обслуживание</h2><p class="bk-n">Демонстрационная форма: данные никуда не отправляются и не сохраняются.</p>
+<label>Имя<input name="name" type="text" required autocomplete="off" placeholder="Как к вам обращаться"></label>
+<label>Марка автомобиля<input name="car" type="text" autocomplete="off" placeholder="Например, Toyota Camry"></label>
+<label>Интересующая услуга<select name="service" id="bk-s"><option value="" disabled selected>Выберите услугу</option><option>Диагностика</option><option>Ремонт двигателя</option><option>Ходовая часть</option><option>Автоэлектрика</option><option>Масло и жидкости</option><option>Колодки и диски</option><option>Техобслуживание</option><option>Ремонт подвески</option><option>Другое / нужна диагностика</option></select></label>
+<label>Контакт для связи<input name="contact" type="text" required autocomplete="off" placeholder="Телефон или мессенджер"></label>
+<button class="btn" type="submit">Отправить заявку</button></form>
+<div id="bk-ok" hidden><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></svg></span><h2>Демонстрационная форма</h2><p>Спасибо! Это демонстрация: заявка никуда не отправлена, введённые данные не сохранены.</p><button class="btn" type="button" data-close>Закрыть</button></div></dialog>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* меню */
+var nv=$('#nv'),bg=$('#bg');
+function menu(o){nv.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+bg.addEventListener('click',function(){menu(!nv.classList.contains('o'))});
+nv.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+addEventListener('resize',function(){if(innerWidth>1060)menu(false)});
+/* просмотр фото */
+var lb=$('#lb'),li=$('img',lb),lc=$('p',lb),items=$$('#gl .g'),cur=0;
+function show(i){cur=(i+items.length)%items.length;var b=items[cur];li.src=b.dataset.src;li.alt=b.dataset.cap;lc.textContent=b.dataset.cap+'  ·  '+(cur+1)+' / '+items.length}
+$('#gl').addEventListener('click',function(e){var b=e.target.closest('.g');if(!b)return;show(items.indexOf(b));lb.showModal()});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.x'))lb.close();else if(e.target.closest('.lp'))show(cur-1);else if(e.target.closest('.lx'))show(cur+1)});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var tx=0;lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+/* демонстрационная форма записи: ничего не отправляется и не сохраняется */
+var bk=$('#bk'),f=$('#bkf'),ok=$('#bk-ok'),sel=$('#bk-s');
+function openBook(service){f.reset();f.hidden=false;ok.hidden=true;if(service){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===service)sel.selectedIndex=i}bk.showModal();$('input',f).focus()}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-book]');if(a){e.preventDefault();menu(false);openBook(a.getAttribute('data-book'))}});
+bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-close]'))bk.close()});
+f.addEventListener('submit',function(e){e.preventDefault();f.hidden=true;ok.hidden=false;f.reset();$('button',ok).focus()});
+/* появление при прокрутке (без JS всё видно) */
+document.documentElement.classList.add('js');
+$('#yr').textContent=new Date().getFullYear();
+$$('.sh,.sv,.pc,.pv,.pn,.hs li,.ac,.dc,.g,.wi,.cl,.cd').forEach(function(el){el.classList.add('rv');var i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(i,5)*70+'ms'});
+var seen=$$('.hs');
+function mark(el){el.classList.add('seen')}
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in','seen');io.unobserve(t);if(t.classList.contains('rv'))setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1400)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv,.hs').forEach(function(el){io.observe(el)});
+}else{$$('.rv,.hs').forEach(function(el){el.classList.add('in','seen')})}
+/* шапка: прогресс прокрутки и активный пункт */
+var hd=$('.hd'),ids=['top','services','prices','works','about','contacts'],lk={};
+$$('.nv ul a').forEach(function(a){lk[a.getAttribute('href').slice(1)]=a});
+function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;hd.style.setProperty('--p',(h>0?scrollY/h*100:0)+'%');
+ var c='top',y=innerHeight*.35;ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=y)c=i});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c='contacts';
+ for(var k in lk)lk[k].classList.toggle('on',k===c)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+
+</script>
+</body>
+</html>
