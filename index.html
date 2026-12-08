@@ -416,7 +416,97 @@ var bk=$('#bk'),f=$('#bkf'),ok=$('#bk-ok'),sel=$('#bk-s');
 function openBook(service){f.reset();f.hidden=false;ok.hidden=true;if(service){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text===service)sel.selectedIndex=i}bk.showModal();$('input',f).focus()}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-book]');if(a){e.preventDefault();menu(false);openBook(a.getAttribute('data-book'))}});
 bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-close]'))bk.close()});
-f.addEventListener('submit',function(e){e.preventDefault();f.hidden=true;ok.hidden=false;f.reset();$('button',ok).focus()});
+
+f.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  var btn = f.querySelector('button[type="submit"]');
+  var oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+
+  var data = {
+    name: f.elements.name.value.trim(),
+    car: f.elements.car.value.trim(),
+    service: f.elements.service.value,
+    contact: f.elements.contact.value.trim()
+  };
+
+  try {
+    var response = await fetch(
+      'https://garage54-leads.banan2010che.workers.dev/',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }
+    );
+
+    var result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Ошибка отправки');
+    }
+
+    f.hidden = true;
+    ok.hidden = false;
+    $('p', ok).textContent =
+      'Спасибо! Заявка отправлена. Мы свяжемся с вами.';
+    f.reset();
+    $('button', ok).focus();
+
+  } catch (error) {
+    alert('Не удалось отправить заявку. Попробуйте ещё раз.');
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+});
+
+f.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  var btn = f.querySelector('button[type="submit"]');
+  var oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+
+  var data = {
+    name: f.elements.name.value.trim(),
+    car: f.elements.car.value.trim(),
+    service: f.elements.service.value,
+    contact: f.elements.contact.value.trim()
+  };
+
+  try {
+    var response = await fetch(
+      'https://garage54-leads.banan2010che.workers.dev/',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }
+    );
+
+    var result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Ошибка отправки');
+    }
+
+    f.hidden = true;
+    ok.hidden = false;
+    $('p', ok).textContent =
+      'Спасибо! Заявка отправлена. Мы свяжемся с вами.';
+    f.reset();
+    $('button', ok).focus();
+
+  } catch (error) {
+    alert('Не удалось отправить заявку. Попробуйте ещё раз.');
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+});
+
 /* появление при прокрутке (без JS всё видно) */
 document.documentElement.classList.add('js');
 $('#yr').textContent=new Date().getFullYear();
